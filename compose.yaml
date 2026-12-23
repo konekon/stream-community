@@ -1,0 +1,14 @@
+name: stream-community
+services:
+  server:
+    image: bluenviron/mediamtx:1.21.4-ffmpeg@sha256:1fa0abbefb6f181bf0da075c65a75505ee43bb9996e4a4b5fd30a4ab7dea01e6
+    ports:
+      - "127.0.0.1:1935:1935"
+      - "127.0.0.1:8888:8888"
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+      - ./relay.sh:/relay.sh:ro
+      - ./recordings:/recordings
+      - ./private:/run/stream:ro
+    stop_grace_period: 30s
+    security_opt: ["no-new-privileges:true"]

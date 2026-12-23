@@ -1,0 +1,4 @@
+/recordings/
+/private/
+.env*
+.DS_Store
