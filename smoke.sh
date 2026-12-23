@@ -6,7 +6,7 @@ tmp=$(mktemp -d)
 trap 'docker compose -p "stream-test-$$" -f "$tmp/compose.yaml" down >/dev/null; rm -rf "$tmp"' EXIT
 cp compose.yaml mediamtx.yml relay.sh "$tmp"
 mkdir "$tmp/recordings" "$tmp/private"
-sed '/./recordings:/recordings/d;s/127.0.0.1:1935:1935/127.0.0.1::1935/;s/127.0.0.1:8888:8888/127.0.0.1::8888/' compose.yaml > "$tmp/compose.yaml"
+sed '/recordings/d;s/127.0.0.1:1935:1935/127.0.0.1::1935/;s/127.0.0.1:8888:8888/127.0.0.1::8888/' compose.yaml > "$tmp/compose.yaml"
 compose() { docker compose -p "stream-test-$$" -f "$tmp/compose.yaml" "$@"; }
 compose up -d
 compose exec -T server sh -ec '
